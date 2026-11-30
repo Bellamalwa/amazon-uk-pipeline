@@ -1,0 +1,22 @@
+# Raw data (too large for GitHub; see README for download link)
+data/raw/
+
+# Generated data (rebuild by running the scripts)
+data/bronze/
+data/silver/
+data/gold/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Spark local artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+
+# macOS system files
+.DS_Store
