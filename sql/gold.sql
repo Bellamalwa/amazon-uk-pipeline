@@ -18,19 +18,6 @@ WHERE _is_malformed = FALSE
 ORDER BY reviews DESC
 LIMIT 10;
 
-CREATE OR REPLACE TABLE most_expensive
-USING DELTA
-LOCATION 'data/gold/most_expensive'
-AS
-SELECT asin, title, category_name, price, stars, reviews
-FROM silver_table
-WHERE _is_malformed = FALSE
-  AND price > 0
-  AND price < 10000
-  AND title NOT LIKE '%Test%'
-ORDER BY price DESC
-LIMIT 10;
-
 
 CREATE OR REPLACE TABLE category_stats
 USING DELTA
