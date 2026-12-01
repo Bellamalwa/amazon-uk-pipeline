@@ -38,6 +38,14 @@ Gold    ── 4 aggregate tables answering business questions
 | Gold | `category_stats` | 10 | Avg stars / price / reviews per category (≥100 products) |
 | Gold | `bestsellers` | 10 | Top by `bought_in_last_month` |
 
+### Containerization
+The pipeline runs in Docker (Python 3.12 + OpenJDK 21 + PySpark + Delta Lake).
+- `Dockerfile` — image definition (Java 21 via `default-jdk`, since Debian 13
+  dropped OpenJDK 17)
+- `.dockerignore` — keeps the 621MB source CSV and generated tables out of the image
+- `docker-compose.yml` — bind-mounts `./data:/app/data` so Delta tables persist
+  on the host and are inspectable between runs
+
 ## Business questions answered
 
 | Question | Gold table |
@@ -81,7 +89,18 @@ Full write-up in [`docs/data_profile.md`](docs/data_profile.md).
 
 ## How to run
 
-**Requirements:** Python 3.10+, Java 17.
+## Option A — Docker (recommended, no local install needed)
+
+Requirements: Docker Desktop only.
+
+docker compose up --build                              # Bronze
+docker compose run --rm pipeline python src/silver.py  # Silver
+docker compose run --rm pipeline python src/gold.py    # Gold
+
+Outputs land in `data/bronze/`, `data/silver/`, `data/gold/` on your host
+(bind mount), so you can inspect the Delta tables directly.
+
+### Option B — Local (requires Python 3.12 + Java 17+)
 
 ```bash
 # 1. Install dependencies
@@ -106,11 +125,17 @@ then any `SELECT` against the tables.
 
 ```
 amazon-uk-pipeline/
+├── Dockerfile                   ← image definition
+├── .dockerignore                ← excludes data/, .venv/, .git/
+├── docker-compose.yml           ← service + data volume
 ├── data/
 │   ├── raw/                     ← source CSV (not committed)
 │   ├── bronze/bronze_table/     ← generated
 │   ├── silver/silver_table/     ← generated
 │   └── gold/                    ← generated (4 tables)
+├── docs/
+│   ├── data_profile.md          ← findings write-up
+│   └── profile_log.txt          ← raw query output
 ├── sql/
 │   ├── bronze.sql               ← raw load logic
 │   ├── silver.sql               ← cleaning rules
@@ -121,9 +146,6 @@ amazon-uk-pipeline/
 │   ├── silver.py                ← runs silver.sql
 │   ├── gold.py                  ← splits gold.sql on ; and runs each
 │   └── scratch.ipynb            ← exploration notebook
-├── docs/
-│   ├── data_profile.md          ← findings write-up
-│   └── profile_log.txt          ← raw query output
 ├── requirements.txt
 └── README.md
 ```
