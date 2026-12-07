@@ -5,15 +5,13 @@ built locally with PySpark + Delta Lake. **2,222,742 Amazon UK products**,
 cleaned with documented business rules, and modelled into four Gold tables
 answering real business questions.
 
-> 2.2M products. 52% unrated, 1% with shifted CSV columns.
-> Built Bronze → Silver → Gold; dropped one Gold table because the
-price field was unreliable at the high end.
+> 2.2M products. 52% unrated, 1% with shifted CSV columns. Built Bronze → Silver → Gold; dropped one Gold table because the price field was unreliable at the high end.
 
-# Download the dataset from Kaggle:
-> https://www.kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products
-> Save it as data/raw/amz_uk_processed_data.csv
-> The CSV (621 MB) is not committed — it exceeds GitHub's file size limit.
-> Download it from the link above, place it in `data/raw/`, then run the pipeline.
+## Dataset
+
+Download from Kaggle: [amazon-products-dataset-2023-1-4m-products](https://www.kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products)
+
+Save it as `data/raw/amz_uk_processed_data.csv`. The CSV (621 MB) is not committed — it exceeds GitHub's file size limit. Download it, place it in `data/raw/`, then run the pipeline.
 
 ## Architecture
 
@@ -89,13 +87,15 @@ Full write-up in [`docs/data_profile.md`](docs/data_profile.md).
 
 ## How to run
 
-## Option A — Docker (recommended, no local install needed)
+### Option A — Docker (recommended, no local install needed)
 
 Requirements: Docker Desktop only.
 
+```bash
 docker compose up --build                              # Bronze
 docker compose run --rm pipeline python src/silver.py  # Silver
 docker compose run --rm pipeline python src/gold.py    # Gold
+```
 
 Outputs land in `data/bronze/`, `data/silver/`, `data/gold/` on your host
 (bind mount), so you can inspect the Delta tables directly.
@@ -206,7 +206,7 @@ Sorted by `stars DESC, reviews DESC` — a 5.0 with 436 reviews ranks above a 5.
 ### `top_reviewed` — most-reviewed products
 
 | asin | title | category | stars | reviews | price |
-| :---       | :---                                               | :---                   | ---:| ---:      | ---:   |
+| :--- | :--   | :---     |   ---:|     ---:| ---:  |
 | B00LH3DMUO | Amazon Basics AAA 1.5 Volt Performance Alkaline... | Household Batteries... | 4.6 | 1,356,658 | £15.81 |
 | B00O869KJE | Amazon Basics AA 1.5 Volt Performance Alkaline... | Household Batteries... | 4.6 | 1,356,658 | £6.12 |
 | B01B8R6V2E | Amazon Basics AAA 1.5 Volt Performance Alkaline... | Household Batteries... | 4.6 | 1,356,658 | £25.92 |
