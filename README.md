@@ -118,7 +118,7 @@ python src/gold.py        # → data/gold/{top_rated,top_reviewed,category_stats
 Each script prints `<Layer> done.` on success. Spark startup logs above
 that line are normal — ignore them.
 
-**Explore in the notebook:** open `src/scratch.ipynb`, run the setup cell,
+**Explore in the notebook:** open `notebooks/scratch.ipynb`, run the setup cell,
 then any `SELECT` against the tables.
 
 ## Project structure
@@ -144,7 +144,8 @@ amazon-uk-pipeline/
 │   ├── spark_session.py         ← Spark + Delta setup (written once)
 │   ├── bronze.py                ← runs bronze.sql
 │   ├── silver.py                ← runs silver.sql
-│   ├── gold.py                  ← splits gold.sql on ; and runs each
+│   └── gold.py                  ← splits gold.sql on ; and runs each
+├── notebooks/
 │   └── scratch.ipynb            ← exploration notebook
 ├── requirements.txt
 └── README.md
